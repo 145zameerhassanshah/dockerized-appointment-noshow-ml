@@ -3,6 +3,8 @@ import json, joblib, pandas as pd
 from fastapi import FastAPI, HTTPException
 from api.schemas import AppointmentFeatures
 
+import utils.transport
+import utils.session
 ART = Path("artifacts")
 model = joblib.load(ART/"best_model.joblib")
 meta = json.loads((ART/"model_metadata.json").read_text())
